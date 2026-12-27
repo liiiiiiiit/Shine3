@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import type { SiteContent } from '../data/content';
 import type { Lang } from '../utils/booking';
 import { BRAND_CONTACT } from '../utils/booking';
+import { LanguageDropdown } from './LanguageDropdown';
 
 interface NavbarProps {
   content: SiteContent['nav'];
@@ -10,12 +11,6 @@ interface NavbarProps {
   onLangChange: (lang: Lang) => void;
   onBookClick: () => void;
 }
-
-const LANGUAGES: { code: Lang; label: string }[] = [
-  { code: 'hy', label: 'ՀՅ' },
-  { code: 'ru', label: 'РУ' },
-  { code: 'en', label: 'EN' },
-];
 
 export function Navbar({ content, lang, onLangChange, onBookClick }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,11 +34,11 @@ export function Navbar({ content, lang, onLangChange, onBookClick }: NavbarProps
 
   return (
     <header className="sticky top-0 z-40 bg-[#F8F8F5]/95 backdrop-blur-md border-b border-[#DFE1D7]">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 md:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
-          className="font-display text-[26px] font-semibold tracking-tight leading-none text-[#181B15] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B5836]"
+          className="font-display text-[23px] sm:text-[26px] font-semibold tracking-tight leading-none text-[#181B15] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4B5836]"
         >
           Shine Cleaning
         </a>
@@ -64,8 +59,9 @@ export function Navbar({ content, lang, onLangChange, onBookClick }: NavbarProps
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action on desktop, menu toggle on mobile */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Always-visible language dropdown + primary CTA on desktop / menu toggle on mobile */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <LanguageDropdown lang={lang} onLangChange={onLangChange} align="right" />
           <button
             type="button"
             onClick={handleBook}
@@ -101,24 +97,7 @@ export function Navbar({ content, lang, onLangChange, onBookClick }: NavbarProps
             ))}
           </nav>
 
-          <div className="mt-5 pt-4 border-t border-[#DFE1D7] flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-1 p-1 rounded-md bg-[#F0F1EA]" role="group" aria-label="Language">
-              {LANGUAGES.map((l) => (
-                <button
-                  key={l.code}
-                  type="button"
-                  onClick={() => onLangChange(l.code)}
-                  aria-pressed={lang === l.code}
-                  className={`px-3 py-1.5 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                    lang === l.code
-                      ? 'bg-white text-[#181B15] shadow-xs'
-                      : 'text-[#666C5F] hover:text-[#181B15]'
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
+          <div className="mt-5 pt-4 border-t border-[#DFE1D7] flex items-center justify-center">
             <a
               href={BRAND_CONTACT.phoneHref}
               className="text-sm font-medium text-[#4B5836] tabular-nums whitespace-nowrap"

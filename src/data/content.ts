@@ -195,7 +195,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       closeMenuLabel: 'Փակել մենյուն',
     },
     hero: {
-      eyebrow: 'Երևան և հարակից մարզեր · Ամեն օր 09:00–21:00',
+      eyebrow: 'Երևան · Ամեն օր 09:00–21:00',
       title: 'Պրոֆեսիոնալ մաքրում և քիմմաքրում Երևանում',
       subtitle:
         'Տների, բնակարանների, գրասենյակների և կոմերցիոն տարածքների խորքային մաքրում։ Աշխատում ենք գերմանական Kärcher սարքավորումներով և հակաալերգիկ էկո-միջոցներով։',
@@ -580,7 +580,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       closeMenuLabel: 'Закрыть меню',
     },
     hero: {
-      eyebrow: 'Ереван и регионы · Ежедневно 09:00–21:00',
+      eyebrow: 'Ереван · Ежедневно 09:00–21:00',
       title: 'Профессиональный клининг и химчистка для чистого и спокойного пространства',
       subtitle:
         'Уборка квартир, домов, офисов и коммерческих помещений в Ереване. Немецкая техника Kärcher, гипоаллергенные эко-средства и оплата только после проверки качества.',
@@ -965,7 +965,7 @@ export const SITE_CONTENT: Record<Lang, SiteContent> = {
       closeMenuLabel: 'Close menu',
     },
     hero: {
-      eyebrow: 'Yerevan & surrounding regions · Daily 09:00–21:00',
+      eyebrow: 'Yerevan · Daily 09:00–21:00',
       title: 'Thoughtful cleaning and upholstery care for calm, spotless spaces',
       subtitle:
         'Residential, office, post-renovation, and commercial cleaning across Yerevan. German Kärcher equipment, hypoallergenic eco-solutions, and payment only after inspection.',

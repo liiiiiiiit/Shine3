@@ -67,8 +67,6 @@ export default function App() {
       <main>
         <Hero
           content={content.hero}
-          lang={lang}
-          onLangChange={setLang}
           onEstimateClick={() => scrollToSection('pricing')}
           onPricingClick={() => scrollToSection('services')}
         />

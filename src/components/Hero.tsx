@@ -1,61 +1,21 @@
 import { ArrowRight } from 'lucide-react';
 import type { SiteContent } from '../data/content';
-import type { Lang } from '../utils/booking';
 import { SafeImage } from './SafeImage';
 
 interface HeroProps {
   content: SiteContent['hero'];
-  lang: Lang;
-  onLangChange: (lang: Lang) => void;
   onEstimateClick: () => void;
   onPricingClick: () => void;
 }
 
-const LANGUAGES: { code: Lang; label: string; aria: string }[] = [
-  { code: 'hy', label: 'Հայերեն', aria: 'Switch language to Armenian' },
-  { code: 'ru', label: 'Русский', aria: 'Switch language to Russian' },
-  { code: 'en', label: 'English', aria: 'Switch language to English' },
-];
-
 const HERO_IMAGE = '/src/assets/images/hero_shine_team_1798368586906.jpg';
 
-export function Hero({ content, lang, onLangChange, onEstimateClick, onPricingClick }: HeroProps) {
+export function Hero({ content, onEstimateClick, onPricingClick }: HeroProps) {
   return (
-    <section id="top" className="bg-[#F8F8F5] pt-8 pb-14 md:pt-12 md:pb-20">
+    <section id="top" className="bg-[#F8F8F5] pt-10 pb-14 md:pt-14 md:pb-20">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Utility strip above hero split: location + language selector */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#DFE1D7]">
-          <p className="text-[13px] text-[#666C5F] tracking-wide">{content.eyebrow}</p>
-
-          <div
-            className="inline-flex items-center gap-1 p-1 rounded-md bg-[#F0F1EA]"
-            role="group"
-            aria-label="Language switcher"
-          >
-            {LANGUAGES.map((item) => {
-              const active = lang === item.code;
-              return (
-                <button
-                  key={item.code}
-                  type="button"
-                  onClick={() => onLangChange(item.code)}
-                  aria-label={item.aria}
-                  aria-pressed={active}
-                  className={`px-3 py-1.5 text-[12px] font-medium rounded transition-colors duration-150 ease-settle whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4B5836] ${
-                    active
-                      ? 'bg-white text-[#181B15] shadow-xs'
-                      : 'text-[#666C5F] hover:text-[#181B15]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Balanced 2-column hero split */}
-        <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <h1

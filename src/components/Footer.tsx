@@ -90,7 +90,7 @@ export function Footer({ content, lang, onLangChange }: FooterProps) {
                   Facebook
                 </a>
               </li>
-              <li className="pt-1 text-[13px] text-[#9EA892]">{content.footer.hoursShort}</li>
+              <li className="pt-1 text-[13px] text-[#9EA892] tabular-nums">{content.hero.eyebrow}</li>
             </ul>
           </div>
         </div>
